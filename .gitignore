@@ -1,0 +1,6 @@
+# Cache of the MSM similarity parts (about 25 MB), recreated automatically on the first run
+results/msm_components.pkl
+
+# Python and macOS files
+__pycache__/
+.DS_Store

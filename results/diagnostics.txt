@@ -1,0 +1,38 @@
+Part 1: the data
+  amazon.com      163 products,  10.2 attributes per product
+  bestbuy.com     773 products,  37.0 attributes per product
+  newegg.com      668 products,  22.6 attributes per product
+  thenerds.net     20 products,  56.0 attributes per product
+  true duplicate pairs: 399, of which from the same shop: 12, with conflicting brands: 0
+  products with a detected brand: 1624 of 1624
+  model IDs written in more than one way: 41 (e.g. ['LC-70LE550U', 'LC70LE550U']), giving 46 cross-shop pairs of the same TV that count as non-duplicates
+
+Part 2: Jaccard similarity of true duplicates in each model-word representation
+  MSMP            median Jaccard 0.60, average set size   3.9
+  MSMP+           median Jaccard 0.39, average set size  18.1
+  MSMP+ (values)  median Jaccard 0.62, average set size   5.1
+
+Part 3: MSM
+  TMWM conflicts on true duplicates: 36 of 387 (9%)
+  selected alpha    mean 0.915  sd 0.079
+  selected beta     mean 0.000  sd 0.000
+  selected gamma    mean 1.000  sd 0.000
+  selected mu       mean 0.545  sd 0.201
+  selected epsilon  mean 0.520  sd 0.087
+  gamma = 1 (no key matching) in 20 of 20 bootstraps
+  test F1 of MSM on all pairs: mean 0.456, precision 0.398, recall 0.545
+
+Part 4: shingle length k and fraction f selected on the training samples (up to 10% of comparisons)
+  k         2: 91%, 3: 5%, 4: 3%, 5: 1%
+  max_frac  0.1: 46%, 0.2: 30%, 0.5: 25%
+
+Part 5: AUC per bootstrap up to 10% of comparisons, ours vs. the other methods
+  (bootstraps in which ours is higher, and the p-value of a one-sided Wilcoxon signed-rank test)
+  vs. MSMP            PQ 17/20 (p=0.002)   PC 16/20 (p=0.000)   F1* 17/20 (p=0.002)   F1 8/20 (p=0.751)
+  vs. MSMP+           PQ 20/20 (p=0.000)   PC 20/20 (p=0.000)   F1* 20/20 (p=0.000)   F1 19/20 (p=0.000)
+  vs. MSMP+ (values)  PQ 10/20 (p=0.478)   PC 8/20 (p=0.844)   F1* 10/20 (p=0.493)   F1 8/20 (p=0.959)
+  F1 AUC vs. the F1 of MSM on all pairs (two-sided Wilcoxon signed-rank test)
+    Ours            mean 0.459 vs. 0.456, higher in 11/20, p=0.648
+    MSMP            mean 0.462 vs. 0.456, higher in 15/20, p=0.083
+    MSMP+           mean 0.381 vs. 0.456, higher in 1/20, p=0.000
+    MSMP+ (values)  mean 0.472 vs. 0.456, higher in 14/20, p=0.011
