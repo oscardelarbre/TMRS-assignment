@@ -7,7 +7,7 @@ Comparing all pairs of products with the Multi-component Similarity Method (MSM)
 compare those with MSM. This project replaces the model words by **character shingles of cleaned product titles**,
 keeps MSM unchanged, and compares all methods under the same bootstraps, signature length and LSH settings.
 
-## Method in short
+## Summary of the method
 
 1. **Title cleaning** (`preprocessing.py`): lower case, remove shop names and terms such as "refurbished", write units
    in one way (`55"`, `55-inch` → `55inch`), remove the screen diagonal some shops add, join hyphenated words.
