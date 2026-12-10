@@ -73,9 +73,8 @@ python3 analysis/diagnostics.py
 
 | Paper | File |
 |---|---|
-| Fig. 1 (PC and F1 up to 10%) | `analysis/figures/main_pc_f1.png` |
-| Fig. 2 (PQ and F1* up to 10%) | `analysis/figures/appendix_pq_f1star.png` |
-| Fig. 3 (all measures, full range) | `analysis/figures/appendix_values.png` |
+| Fig. 1 (PQ, PC, F1* and F1 up to 10% of comparisons) | `analysis/figures/main_results.png` |
+| Fig. 2 (PQ, PC, F1* and F1 over the full range, appendix) | `analysis/figures/appendix_full_range.png` |
 | Table 1, AUC columns and the % differences | `results/auc_comparison.txt` |
 | Table 1, highest F1 | `results/results_*.csv` (also printed by the `run_` scripts) |
 | Table 3 and the p-values in Sect. 4.2 | `results/diagnostics.txt` (Part 5) |
